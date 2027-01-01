@@ -65,6 +65,7 @@ LOGFILE=${LOGFILE:-$HOME/chimera/helper.log}
 
 URI=""
 HOST=""
+PORT=""
 INLINE=false
 PAGE_HOST=""
 REQUEST_LINE=""
@@ -101,6 +102,9 @@ do
         X-hostname:*)
             HOST=$(printf "%s" "$line" | sed 's/^X-hostname: //')
             ;;
+        X-port:*)
+            PORT=$(printf "%s" "$line" | sed 's/^X-port: //')
+            ;;
         X-chimera-inline:*)
             # an image, possibly loaded alongside others
             INLINE=true
@@ -125,7 +129,11 @@ fi
 
 PATH_AND_QUERY=$(printf "%s\n" "$REQUEST_LINE" | awk '{print $2}')
 if [ "$METHOD" = "GET" ] && [ -n "$HOST" ]; then
-    URI="https://$HOST$PATH_AND_QUERY"
+    # 0: the address had no port
+    case "$PORT" in
+        ""|0|443|*[!0-9]*) URI="https://$HOST$PATH_AND_QUERY" ;;
+        *) URI="https://$HOST:$PORT$PATH_AND_QUERY" ;;
+    esac
 fi
 
 log "METHOD=[$METHOD] URI=[$URI] CURL=[$CURL] CA_BUNDLE=[$CA_BUNDLE] INSECURE=[$INSECURE]"

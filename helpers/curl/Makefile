@@ -65,11 +65,6 @@ TARGET = chimera-curl
 
 TARGET_CFLAGS = $(CFLAGS) -std=gnu99
 
-# -fPIC only when not building statically against uClibc (IS_UCLIBC is set in mk.config)
-ifneq ($(IS_UCLIBC), 1)
-    TARGET_CFLAGS += -fPIC
-endif
-
 # Only the flags curl needs, not Chimera's own libraries.
 #
 # mbedTLS is passed to curl's configure as plain -I and -L flags rather
