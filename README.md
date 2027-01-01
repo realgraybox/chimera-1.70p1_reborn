@@ -227,7 +227,7 @@ Chimera is a 1990s browser and was not written with today's web in mind. Use it 
 | `util/` | Helper scripts: `chimera-open`, `chimera-term`, `chimera-mailto`, and the original telnet, 3270 and bookmark conversion scripts |
 | `helpers/curl/` | The HTTPS helper script, and a makefile that can build a static curl |
 | `helpers/xvl/` | `xvl` image viewer, with libtiff 3.7.0 and libwebp 0.4.4 |
-| `helpers/fits2gif/` | Converter for inline FITS images |
+| `helpers/fits2png/` | Converter for inline FITS images |
 | `helpers/text2pdf/` | text2pdf 1.1, used for printing |
 | `helpers/menu/` | Small Xlib pop-up menu (`chimera-menu`) and the `sendto` script for the right-click menu |
 
