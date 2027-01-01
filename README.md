@@ -2,7 +2,7 @@
 
 A revival of **Chimera 1.70p1**, the small X11 web browser written by John Kilburg at UNLV in the 1990s. Chimera stopped being maintained around 2000. This repository takes the 1.70p1 source and makes it build with current and very old toolchains, and makes it usable on the web as it is in 2026, within the limits of what a browser without JavaScript or CSS can do.
 
-Chimera uses only Xlib, Xt and an Athena-style widget set. Statically linked against uClibc, the browser binary is about 780 kB.
+Chimera uses only Xlib, Xt and an Athena-style widget set. Statically linked against musl (https://github.com/realgraybox/i386-musl-kit), the browser binary is about 780 kB.
 
 ## What works
 
@@ -44,7 +44,6 @@ Chimera uses only Xlib, Xt and an Athena-style widget set. Statically linked aga
 
 - GNU make and a C compiler that accepts `-std=gnu99`.
 - X11 development headers and libraries: `libX11`, `libXt`, `libXmu`, `libXext`, `libXpm`, `libSM`, `libICE`.
-- `giflib` for `fits2gif`.
 - `zlib` for `xvl`.
 - At run time, `curl` for HTTPS, and a terminal program for telnet links and "Terminal Here" (see `chimera-term` below).
 - Only for `make -C helpers/curl static-curl`: `sha256sum`, `bzip2` and network access (and `git` for `LEGACY=1`).
